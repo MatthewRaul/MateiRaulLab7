@@ -2,21 +2,51 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MateiRaulLab7.ListPage"
-             Title="ListPage">
-    <StackLayout Margin="20">
-        <Editor Placeholder="Enter the description of the shopping list"
-                Text="{Binding Description}"
-                HeightRequest="100" />
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Button Text="Save"
-                    Clicked="OnSaveButtonClicked" />
-            <Button Grid.Column="1"
-                    Text="Delete"
-                    Clicked="OnDeleteButtonClicked" />
-        </Grid>
-    </StackLayout>
+             Title="ListPage"
+            >
+
+    <ContentPage.Content  xmlns:local="clr-namespace:MateiRaulLab7">
+        <StackLayout Margin="20">
+
+            <Editor Placeholder="Enter the description of the shopping list"
+                    Text="{Binding Description}"
+                    HeightRequest="50"
+                    TextColor="Black">
+                <Editor.Behaviors>
+                    <local:ValidationBehaviour/>
+                </Editor.Behaviors>
+            </Editor>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Text="Save"
+                        Clicked="OnSaveButtonClicked" />
+                <Button Grid.Column="1"
+                        Text="Delete"
+                        Clicked="OnDeleteButtonClicked" />
+            </Grid>
+
+            <!-- ListView cu produsele predefinite atașate acestei liste de cumpărături (pasul 14) -->
+            <ListView x:Name="listView"
+                      Margin="20">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <TextCell Detail="{Binding Description}" />
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <!-- Buton pentru alegerea produselor predefinite (pasul 10) -->
+            <Button Text="Add/Choose Item to buy"
+                    MaximumWidthRequest="300"
+                    Clicked="OnChooseButtonClicked" />
+            <Button Text="Delete Item"
+                    MaximumWidthRequest="300"
+                    Clicked="OnDeleteItemButtonClicked"/>
+        </StackLayout>
+    </ContentPage.Content>
 </ContentPage>
